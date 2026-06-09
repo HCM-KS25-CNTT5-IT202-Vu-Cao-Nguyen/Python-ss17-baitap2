@@ -1,0 +1,60 @@
+Cơ chế hoạt động của key trong sort()
+
+Cú pháp:
+
+list.sort(key=function)
+Hàm key được gọi một lần cho mỗi phần tử.
+Giá trị trả về của key sẽ được dùng để so sánh thay vì so sánh trực tiếp phần tử gốc.
+
+Ví dụ:
+
+numbers = [10, 5, 20]
+
+numbers.sort(key=lambda x: -x)
+
+Kết quả:
+
+[20, 10, 5]
+
+Vì:
+
+10 -> -10
+5  -> -5
+20 -> -20
+
+Python sắp xếp tăng dần nên:
+
+-20 < -10 < -5
+
+=> danh sách gốc trở thành giảm dần.
+
+
+
+Cơ chế Accumulator của functools.reduce()
+
+Giả sử:
+
+prices = [550000, 250000, 850000]
+
+Ta dùng:
+
+reduce(lambda acc, x: acc + x, prices)
+
+Quá trình:
+
+B1: acc = 550000
+
+B2: acc = 550000 + 250000
+    = 800000
+
+B3: acc = 800000 + 850000
+    = 1650000
+
+Kết quả cuối:
+
+1650000
+
+Trong đó:
+
+acc (accumulator) là biến tích lũy.
+Sau mỗi vòng, giá trị mới của acc được giữ lại để cộng tiếp.
